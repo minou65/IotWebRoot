@@ -172,21 +172,21 @@ public:
 		size_t appleSize_ = (appleTouchData != nullptr && appleTouchSize > 0) ? appleTouchSize : faviconSize;
 
 		server->on("/favicon.ico", HTTP_GET, [faviconData, faviconSize](AsyncWebServerRequest* request) {
-			AsyncWebServerResponse* response = request->beginResponse_P(200, "image/x-icon", faviconData, faviconSize);
+			AsyncWebServerResponse* response = request->beginResponse(200, "image/x-icon", faviconData, faviconSize);
 			response->addHeader("Cache-Control", "public, max-age=604800");
 			response->addHeader("ETag", "\"favicon-v2\"");
 			request->send(response);
 		});
 
 		server->on("/favicon.png", HTTP_GET, [faviconData, faviconSize](AsyncWebServerRequest* request) {
-			AsyncWebServerResponse* response = request->beginResponse_P(200, "image/png", faviconData, faviconSize);
+			AsyncWebServerResponse* response = request->beginResponse(200, "image/png", faviconData, faviconSize);
 			response->addHeader("Cache-Control", "public, max-age=604800");
 			response->addHeader("ETag", "\"favicon-png-v2\"");
 			request->send(response);
 		});
 
 		auto sendAppleIcon_ = [appleData_, appleSize_](AsyncWebServerRequest* request) {
-			AsyncWebServerResponse* response = request->beginResponse_P(200, "image/png", appleData_, appleSize_);
+			AsyncWebServerResponse* response = request->beginResponse(200, "image/png", appleData_, appleSize_);
 			response->addHeader("Cache-Control", "public, max-age=604800");
 			response->addHeader("ETag", "\"apple-icon-v2\"");
 			request->send(response);
